@@ -27,10 +27,17 @@ public class TransactionService {
     }
 
     public void saveTransaction(Transaction transaction) {
+
         validateBudgetLimit(transaction);
 
-        if (transaction.getId() != null) {
-            Transaction existing = transactionRepository.findById(transaction.getId()).orElseThrow();
+        Long transactionId = transaction.getId();
+
+        if (transactionId != null) {
+
+            Transaction existing = transactionRepository
+                    .findById(transactionId)
+                    .orElseThrow(() ->
+                            new RuntimeException("Transaction not found"));
 
             existing.setDescription(transaction.getDescription());
             existing.setAmount(transaction.getAmount());
@@ -39,12 +46,14 @@ public class TransactionService {
             existing.setDate(transaction.getDate());
 
             transactionRepository.save(existing);
+
         } else {
             transactionRepository.save(transaction);
         }
     }
 
     private void validateBudgetLimit(Transaction transaction) {
+
         if (!"EXPENSE".equals(transaction.getType())) {
             return;
         }
@@ -64,24 +73,40 @@ public class TransactionService {
             currentSpent = BigDecimal.ZERO;
         }
 
-        if (transaction.getId() != null) {
-            Transaction existing = transactionRepository.findById(transaction.getId()).orElse(null);
+        Long transactionId = transaction.getId();
 
-            if (existing != null && "EXPENSE".equals(existing.getType())) {
-                currentSpent = currentSpent.subtract(existing.getAmount());
+        if (transactionId != null) {
+
+            Transaction existing = transactionRepository
+                    .findById(transactionId)
+                    .orElse(null);
+
+            if (existing != null &&
+                    "EXPENSE".equals(existing.getType())) {
+
+                currentSpent =
+                        currentSpent.subtract(existing.getAmount());
             }
         }
 
-        BigDecimal newTotal = currentSpent.add(transaction.getAmount());
+        BigDecimal newTotal =
+                currentSpent.add(transaction.getAmount());
 
         if (newTotal.compareTo(budget.getLimitAmount()) > 0) {
+
             throw new RuntimeException(
-                    "Budget exceeded for " + transaction.getCategory()
+                    "Budget exceeded for "
+                            + transaction.getCategory()
+                            + ". Limit: UGX "
+                            + budget.getLimitAmount()
+                            + ", Current: UGX "
+                            + newTotal
             );
         }
     }
 
     public BigDecimal getTotalIncome() {
+
         return transactionRepository.findAll()
                 .stream()
                 .filter(t -> "INCOME".equals(t.getType()))
@@ -90,6 +115,7 @@ public class TransactionService {
     }
 
     public BigDecimal getTotalExpenses() {
+
         return transactionRepository.findAll()
                 .stream()
                 .filter(t -> "EXPENSE".equals(t.getType()))
@@ -102,15 +128,33 @@ public class TransactionService {
     }
 
     public Transaction getTransactionById(Long id) {
-        return transactionRepository.findById(id).orElseThrow();
+
+        if (id == null) {
+            throw new IllegalArgumentException(
+                    "Transaction ID cannot be null");
+        }
+
+        return transactionRepository
+                .findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("Transaction not found"));
     }
 
     public void deleteTransaction(Long id) {
+
+        if (id == null) {
+            throw new IllegalArgumentException(
+                    "Transaction ID cannot be null");
+        }
+
         transactionRepository.deleteById(id);
     }
 
     public BigDecimal getTotalByCategory(String category) {
-        BigDecimal total = transactionRepository.sumExpensesByCategory(category);
+
+        BigDecimal total =
+                transactionRepository.sumExpensesByCategory(category);
+
         return total != null ? total : BigDecimal.ZERO;
     }
 }
