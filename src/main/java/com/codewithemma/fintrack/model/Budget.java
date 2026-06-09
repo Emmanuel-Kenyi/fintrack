@@ -6,6 +6,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
@@ -19,12 +21,11 @@ public class Budget {
     private String category;
     private BigDecimal limitAmount;
 
-    public Budget() {}
+    @ManyToOne
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
 
-    public Budget(String category, BigDecimal limitAmount) {
-        this.category = category;
-        this.limitAmount = limitAmount;
-    }
+    public Budget() {}
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
@@ -34,4 +35,7 @@ public class Budget {
 
     public BigDecimal getLimitAmount() { return limitAmount; }
     public void setLimitAmount(BigDecimal limitAmount) { this.limitAmount = limitAmount; }
+
+    public User getUser() { return user; }
+    public void setUser(User user) { this.user = user; }
 }

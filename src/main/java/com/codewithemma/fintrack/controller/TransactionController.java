@@ -30,59 +30,46 @@ public class TransactionController {
     }
 
     @GetMapping
-    public String listTransactions(Model model,
-                                   Authentication authentication) {
-
+    public String listTransactions(Model model, Authentication authentication) {
         User currentUser = userService.findByEmail(authentication.getName());
-
         model.addAttribute("fullName", currentUser.getFullName());
-        model.addAttribute("transactions", transactionService.getAllTransactions());
-
+        model.addAttribute("transactions", transactionService.getAllTransactions(currentUser)); // ✅
         return "transactions";
     }
 
     @GetMapping("/new")
-    public String showForm(Model model,
-                           Authentication authentication) {
-
+    public String showForm(Model model, Authentication authentication) {
         User currentUser = userService.findByEmail(authentication.getName());
-
         model.addAttribute("fullName", currentUser.getFullName());
         model.addAttribute("transaction", new Transaction());
-
         return "transaction-form";
     }
 
     @PostMapping("/save")
-    public String saveTransaction(@ModelAttribute Transaction transaction) {
+    public String saveTransaction(@ModelAttribute Transaction transaction,
+                                  Authentication authentication) { // ✅ added Authentication
+        User currentUser = userService.findByEmail(authentication.getName());
 
         if (transaction.getDate() == null) {
             transaction.setDate(LocalDate.now());
         }
 
-        transactionService.saveTransaction(transaction);
-
+        transactionService.saveTransaction(transaction, currentUser); // ✅
         return "redirect:/transactions";
     }
 
     @GetMapping("/edit/{id}")
-    public String showEditForm(@PathVariable Long id,
-                               Model model,
+    public String showEditForm(@PathVariable Long id, Model model,
                                Authentication authentication) {
-
         User currentUser = userService.findByEmail(authentication.getName());
-
         model.addAttribute("fullName", currentUser.getFullName());
         model.addAttribute("transaction", transactionService.getTransactionById(id));
-
         return "transaction-form";
     }
 
     @GetMapping("/delete/{id}")
     public String deleteTransaction(@PathVariable Long id) {
-
         transactionService.deleteTransaction(id);
-
         return "redirect:/transactions";
     }
 }

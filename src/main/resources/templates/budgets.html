@@ -45,7 +45,6 @@
       display: flex;
     }
 
-    /* ── Sidebar ── */
     .sidebar {
       width: var(--sidebar);
       min-height: 100vh;
@@ -100,10 +99,8 @@
     .user-name { font-size: 13px; font-weight: 500; color: var(--text); }
     .user-role { font-size: 11px; color: var(--muted); }
 
-    /* ── Main ── */
     .main { margin-left: var(--sidebar); flex: 1; min-width: 0; }
 
-    /* ── Topbar ── */
     .topbar {
       display: flex; align-items: center; justify-content: space-between;
       padding: 20px 32px;
@@ -134,7 +131,6 @@
     }
     .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
 
-    /* ── Layout ── */
     .content { padding: 28px 32px; }
     .layout {
       display: grid;
@@ -142,8 +138,8 @@
       gap: 20px;
       align-items: start;
     }
+    .left-col { display: flex; flex-direction: column; gap: 20px; }
 
-    /* ── Cards ── */
     .card {
       background: var(--bg2);
       border: 1px solid var(--border);
@@ -153,7 +149,6 @@
     .card:hover { border-color: var(--border2); }
     .card-body { padding: 24px; }
 
-    /* ── Form card ── */
     .form-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
     .form-sub   { font-size: 12px; color: var(--muted); margin-bottom: 22px; }
     .field { margin-bottom: 18px; }
@@ -206,7 +201,44 @@
     }
     .btn-save:hover { background: var(--accent2); transform: translateY(-1px); }
 
-    /* ── Overview card ── */
+    /* Distribution card */
+    .dist-header {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 16px;
+    }
+    .dist-icon {
+      width: 32px; height: 32px;
+      background: var(--green-bg);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; color: var(--green); flex-shrink: 0;
+    }
+    .dist-title { font-size: 13px; font-weight: 600; color: var(--text); }
+    .dist-sub   { font-size: 11px; color: var(--muted); margin-top: 1px; }
+    .dist-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .dist-row:last-of-type { border-bottom: none; }
+    .dist-left { display: flex; align-items: center; gap: 10px; }
+    .dist-emoji { font-size: 16px; width: 24px; text-align: center; }
+    .dist-cat  { font-size: 13px; color: var(--text); }
+    .dist-right { display: flex; align-items: center; gap: 10px; }
+    .dist-pct {
+      font-size: 11px; font-weight: 600;
+      padding: 3px 8px; border-radius: 20px;
+      background: var(--blue-bg); color: var(--accent2);
+      font-family: var(--mono);
+    }
+    .dist-note {
+      font-size: 11px; color: var(--muted);
+      font-style: italic; margin-top: 14px;
+      display: flex; align-items: flex-start; gap: 6px;
+    }
+    .dist-note i { flex-shrink: 0; margin-top: 1px; }
+
+    /* Overview */
     .overview-header {
       display: flex; align-items: center; justify-content: space-between;
       margin-bottom: 20px;
@@ -219,7 +251,19 @@
       background: var(--blue-bg); color: var(--accent2);
     }
 
-    /* ── Budget item ── */
+    /* Auto-distributed banner */
+    .auto-banner {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--green-bg);
+      border: 1px solid rgba(34,212,122,0.2);
+      margin-bottom: 20px;
+      font-size: 12px; color: var(--green);
+    }
+    .auto-banner i { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+
+    /* Budget items */
     .budget-item {
       background: var(--bg3);
       border: 1px solid var(--border);
@@ -270,7 +314,6 @@
     .remaining-warning { color: var(--yellow); font-weight: 500; }
     .remaining-over    { color: var(--red);    font-weight: 500; }
 
-    /* Empty state */
     .empty-state { text-align: center; padding: 52px 24px; color: var(--muted); }
     .empty-icon {
       width: 56px; height: 56px;
@@ -282,7 +325,6 @@
     .empty-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
     .empty-sub   { font-size: 13px; color: var(--muted); }
 
-    /* Responsive */
     @media (max-width: 1050px) { .layout { grid-template-columns: 1fr; } }
     @media (max-width: 900px) {
       :root { --sidebar: 0px; }
@@ -297,7 +339,6 @@
 </head>
 <body>
 
-<!-- Sidebar -->
 <nav class="sidebar">
   <div class="sidebar-header">
     <a href="/dashboard" class="brand">
@@ -305,49 +346,31 @@
       FinTrack
     </a>
   </div>
-
   <div class="sidebar-section">
     <div class="nav-label">Menu</div>
-    <a href="/dashboard" class="nav-link">
-      <i class="bi bi-grid-1x2"></i> Dashboard
-    </a>
-    <a href="/transactions" class="nav-link">
-      <i class="bi bi-arrow-left-right"></i> Transactions
-    </a>
-    <a href="/budgets" class="nav-link active">
-      <i class="bi bi-pie-chart"></i> Budgets
-    </a>
-    <a href="/settings" class="nav-link">
-      <i class="bi bi-person-gear"></i> Account Settings
-    </a>
-
+    <a href="/dashboard" class="nav-link"><i class="bi bi-grid-1x2"></i> Dashboard</a>
+    <a href="/transactions" class="nav-link"><i class="bi bi-arrow-left-right"></i> Transactions</a>
+    <a href="/budgets" class="nav-link active"><i class="bi bi-pie-chart"></i> Budgets</a>
+    <a href="/settings" class="nav-link"><i class="bi bi-person-gear"></i> Account Settings</a>
     <div class="nav-label" style="margin-top:20px">Actions</div>
-    <a href="/transactions/new" class="nav-link cta">
-      <i class="bi bi-plus-lg"></i> Add Transaction
-    </a>
+    <a href="/transactions/new" class="nav-link cta"><i class="bi bi-plus-lg"></i> Add Transaction</a>
   </div>
-
   <div class="sidebar-footer">
     <div class="user-info">
-      <div class="avatar">
-        <i class="bi bi-person-fill"></i>
-      </div>
+      <div class="avatar"><i class="bi bi-person-fill"></i></div>
       <div>
         <div class="user-name" th:text="${fullName}">User</div>
         <div class="user-role">Personal account</div>
       </div>
     </div>
-
     <form th:action="@{/logout}" method="post">
       <button type="submit" class="logout-btn">
-        <i class="bi bi-box-arrow-right"></i>
-        Logout
+        <i class="bi bi-box-arrow-right"></i> Logout
       </button>
     </form>
   </div>
 </nav>
 
-<!-- Main -->
 <div class="main">
   <header class="topbar">
     <div class="topbar-left">
@@ -355,62 +378,102 @@
       <div class="page-sub">Set spending limits and track your progress</div>
     </div>
     <div class="topbar-right">
-      <a href="/settings" class="icon-btn" title="Account Settings">
-        <i class="bi bi-sliders"></i>
-      </a>
-      <a href="/transactions/new" class="btn-primary">
-        <i class="bi bi-plus-lg"></i> Add Transaction
-      </a>
+      <a href="/settings" class="icon-btn" title="Account Settings"><i class="bi bi-sliders"></i></a>
+      <a href="/transactions/new" class="btn-primary"><i class="bi bi-plus-lg"></i> Add Transaction</a>
     </div>
   </header>
 
   <div class="content">
     <div class="layout">
 
-      <!-- Set a Budget form -->
-      <div class="card">
-        <div class="card-body">
-          <div class="form-title">Set a Budget</div>
-          <div class="form-sub">Choose a category and define your spending limit.</div>
+      <!-- Left column -->
+      <div class="left-col">
 
-          <form action="/budgets/save" method="post" th:object="${budget}">
-
-            <div class="field">
-              <label class="field-label">Category</label>
-              <div class="input-wrap">
-                <span class="input-prefix"><i class="bi bi-tag"></i></span>
-                <select th:field="*{category}" required>
-                  <option value="">Select category</option>
-                  <option value="Food">Food</option>
-                  <option value="Transport">Transport</option>
-                  <option value="Housing">Housing</option>
-                  <option value="Health">Health</option>
-                  <option value="Entertainment">Entertainment</option>
-                  <option value="Utilities">Utilities</option>
-                  <option value="Other">Other</option>
-                </select>
+        <!-- Manual budget form -->
+        <div class="card">
+          <div class="card-body">
+            <div class="form-title">Set a Budget</div>
+            <div class="form-sub">Choose a category and define your spending limit.</div>
+            <form th:action="@{/budgets/save}" method="post" th:object="${budget}">
+              <div class="field">
+                <label class="field-label">Category</label>
+                <div class="input-wrap">
+                  <span class="input-prefix"><i class="bi bi-tag"></i></span>
+                  <select th:field="*{category}" required>
+                    <option value="">Select category</option>
+                    <option value="Food">Food</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Housing">Housing</option>
+                    <option value="Health">Health</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Utilities">Utilities</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
               </div>
-            </div>
-
-            <div class="field" style="margin-bottom:24px">
-              <label class="field-label">Limit Amount</label>
-              <div class="input-wrap">
-                <span class="input-prefix mono">UGX</span>
-                <input type="number"
-                       step="0.01"
-                       th:field="*{limitAmount}"
-                       placeholder="e.g. 500000"
-                       required/>
+              <div class="field" style="margin-bottom:24px">
+                <label class="field-label">Limit Amount</label>
+                <div class="input-wrap">
+                  <span class="input-prefix mono">UGX</span>
+                  <input type="number" step="0.01" th:field="*{limitAmount}" placeholder="e.g. 500000" required/>
+                </div>
               </div>
-            </div>
-
-            <button type="submit" class="btn-save">
-              <i class="bi bi-check-circle"></i> Save Budget
-            </button>
-
-          </form>
+              <button type="submit" class="btn-save">
+                <i class="bi bi-check-circle"></i> Save Budget
+              </button>
+            </form>
+          </div>
         </div>
-      </div>
+
+        <!-- Auto-distribution breakdown -->
+        <div class="card">
+          <div class="card-body">
+            <div class="dist-header">
+              <div class="dist-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+              <div>
+                <div class="dist-title">Auto Distribution</div>
+                <div class="dist-sub">Applied when you log a Salary income</div>
+              </div>
+            </div>
+
+            <div class="dist-row">
+              <div class="dist-left"><span class="dist-emoji">🍔</span><span class="dist-cat">Food</span></div>
+              <div class="dist-right"><span class="dist-pct">30%</span></div>
+            </div>
+            <div class="dist-row">
+              <div class="dist-left"><span class="dist-emoji">🏠</span><span class="dist-cat">Housing</span></div>
+              <div class="dist-right"><span class="dist-pct">25%</span></div>
+            </div>
+            <div class="dist-row">
+              <div class="dist-left"><span class="dist-emoji">🚗</span><span class="dist-cat">Transport</span></div>
+              <div class="dist-right"><span class="dist-pct">15%</span></div>
+            </div>
+            <div class="dist-row">
+              <div class="dist-left"><span class="dist-emoji">🏥</span><span class="dist-cat">Health</span></div>
+              <div class="dist-right"><span class="dist-pct">10%</span></div>
+            </div>
+            <div class="dist-row">
+              <div class="dist-left"><span class="dist-emoji">🎮</span><span class="dist-cat">Entertainment</span></div>
+              <div class="dist-right"><span class="dist-pct">10%</span></div>
+            </div>
+            <div class="dist-row">
+              <div class="dist-left"><span class="dist-emoji">💡</span><span class="dist-cat">Utilities</span></div>
+              <div class="dist-right"><span class="dist-pct">5%</span></div>
+            </div>
+            <div class="dist-row">
+              <div class="dist-left"><span class="dist-emoji">📦</span><span class="dist-cat">Other</span></div>
+              <div class="dist-right"><span class="dist-pct">5%</span></div>
+            </div>
+
+            <div class="dist-note">
+              <i class="bi bi-info-circle"></i>
+              Budget limits are replaced each time a Salary income is logged.
+              You can still override any limit manually using the form above.
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end left-col -->
 
       <!-- Budget overview -->
       <div class="card">
@@ -420,9 +483,15 @@
               <div class="overview-title">Budget Overview</div>
               <div class="overview-sub">Your category spending progress</div>
             </div>
-            <span class="count-pill"
-                  th:text="|${#lists.size(summaries)} budgets|">
-              0 budgets
+            <span class="count-pill" th:text="|${#lists.size(summaries)} budgets|">0 budgets</span>
+          </div>
+
+          <!-- Auto-distributed banner -->
+          <div th:if="${!#lists.isEmpty(summaries)}" class="auto-banner">
+            <i class="bi bi-lightning-charge-fill"></i>
+            <span>
+              <strong>Auto-distributed</strong> — these limits were calculated from your last Salary income.
+              Log a new Salary to update them, or override any category manually.
             </span>
           </div>
 
@@ -430,7 +499,10 @@
           <div th:if="${#lists.isEmpty(summaries)}" class="empty-state">
             <div class="empty-icon"><i class="bi bi-pie-chart"></i></div>
             <div class="empty-title">No budgets set yet</div>
-            <div class="empty-sub">Use the form to add your first spending limit.</div>
+            <div class="empty-sub">
+              Log a Salary income and all budgets will be set automatically,
+              or use the form to set them manually.
+            </div>
           </div>
 
           <!-- Budget items -->
@@ -451,17 +523,15 @@
                   <div class="budget-meta" th:text="|${s.spent} / ${s.limitAmount} UGX|">0 / 0 UGX</div>
                 </div>
               </div>
-
               <span th:if="${s.status == 'ok'}"      class="status-badge status-ok">On Track</span>
               <span th:if="${s.status == 'warning'}" class="status-badge status-warning">Warning</span>
               <span th:if="${s.status == 'over'}"    class="status-badge status-over">Over Budget</span>
             </div>
 
             <div class="progress-track">
-              <div
-                class="progress-fill"
-                th:classappend="${s.status == 'over'} ? 'fill-over' : (${s.status == 'warning'} ? 'fill-warning' : 'fill-ok')"
-                th:style="|width: ${s.percentage > 100 ? 100 : s.percentage}%|">
+              <div class="progress-fill"
+                   th:classappend="${s.status == 'over'} ? 'fill-over' : (${s.status == 'warning'} ? 'fill-warning' : 'fill-ok')"
+                   th:style="|width: ${s.percentage > 100 ? 100 : s.percentage}%|">
               </div>
             </div>
 

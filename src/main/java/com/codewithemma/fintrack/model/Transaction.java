@@ -7,6 +7,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
@@ -23,14 +25,20 @@ public class Transaction {
     private String category;
     private LocalDate date;
 
+    @ManyToOne
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+
     public Transaction() {}
 
-    public Transaction(String description, BigDecimal amount, String type, String category, LocalDate date) {
+    public Transaction(String description, BigDecimal amount, String type,
+                       String category, LocalDate date, User user) {
         this.description = description;
         this.amount = amount;
         this.type = type;
         this.category = category;
         this.date = date;
+        this.user = user;
     }
 
     public Long getId() { return id; }
@@ -50,4 +58,7 @@ public class Transaction {
 
     public LocalDate getDate() { return date; }
     public void setDate(LocalDate date) { this.date = date; }
+
+    public User getUser() { return user; }
+    public void setUser(User user) { this.user = user; }
 }

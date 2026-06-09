@@ -8,12 +8,19 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import com.codewithemma.fintrack.model.Transaction;
+import com.codewithemma.fintrack.model.User;
 
 public interface TransactionRepository extends JpaRepository<Transaction, Long> {
 
-    @Query("SELECT COALESCE(SUM(t.amount), 0) FROM Transaction t WHERE t.category = :category AND t.type = 'EXPENSE'")
-    BigDecimal sumExpensesByCategory(@Param("category") String category);
+    // ✅ Filter by user
+    List<Transaction> findByUser(User user);
 
-    @Query("SELECT DISTINCT t.category FROM Transaction t WHERE t.type = 'EXPENSE'")
-    List<String> findDistinctExpenseCategories();
+    @Query("SELECT COALESCE(SUM(t.amount), 0) FROM Transaction t " +
+           "WHERE t.category = :category AND t.type = 'EXPENSE' AND t.user = :user")
+    BigDecimal sumExpensesByCategory(@Param("category") String category,
+                                     @Param("user") User user);
+
+    @Query("SELECT DISTINCT t.category FROM Transaction t " +
+           "WHERE t.type = 'EXPENSE' AND t.user = :user")
+    List<String> findDistinctExpenseCategories(@Param("user") User user);
 }

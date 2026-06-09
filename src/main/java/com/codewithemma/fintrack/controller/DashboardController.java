@@ -40,32 +40,31 @@ public class DashboardController {
     @GetMapping("/dashboard")
     public String dashboard(Model model, Authentication authentication) {
 
+        // ✅ Resolve the logged-in user once
         User currentUser = userService.findByEmail(authentication.getName());
 
         model.addAttribute("fullName", currentUser.getFullName());
         model.addAttribute("email", currentUser.getEmail());
 
-        List<Transaction> transactions = transactionService.getAllTransactions();
+        // ✅ All data scoped to currentUser
+        List<Transaction> transactions = transactionService.getAllTransactions(currentUser);
 
-        model.addAttribute("totalIncome", transactionService.getTotalIncome());
-        model.addAttribute("totalExpenses", transactionService.getTotalExpenses());
-        model.addAttribute("netSavings", transactionService.getNetSavings());
+        model.addAttribute("totalIncome", transactionService.getTotalIncome(currentUser));
+        model.addAttribute("totalExpenses", transactionService.getTotalExpenses(currentUser));
+        model.addAttribute("netSavings", transactionService.getNetSavings(currentUser));
         model.addAttribute("recentTransactions", transactions);
 
-        List<BudgetSummary> summaries = budgetService.getBudgetSummaries();
+        List<BudgetSummary> summaries = budgetService.getBudgetSummaries(currentUser);
         model.addAttribute("budgetSummaries", summaries);
 
         Map<String, BigDecimal> expensesByCategory = new LinkedHashMap<>();
 
         for (Transaction transaction : transactions) {
             if ("EXPENSE".equals(transaction.getType())) {
-
                 String category = transaction.getCategory();
-                BigDecimal amount = transaction.getAmount();
-
-                if (amount == null) {
-                    amount = BigDecimal.ZERO;
-                }
+                BigDecimal amount = transaction.getAmount() != null
+                        ? transaction.getAmount()
+                        : BigDecimal.ZERO;
 
                 expensesByCategory.put(
                         category,

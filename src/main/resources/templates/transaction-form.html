@@ -400,7 +400,8 @@
     </div>
 
     <div class="form-card">
-      <form action="/transactions/save" method="post" th:object="${transaction}">
+      <!-- ✅ FIXED: th:action instead of action so Thymeleaf injects CSRF token -->
+      <form th:action="@{/transactions/save}" method="post" th:object="${transaction}">
         <input type="hidden" th:field="*{id}"/>
 
         <!-- Description -->
