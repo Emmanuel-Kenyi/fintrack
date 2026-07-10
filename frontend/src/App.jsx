@@ -1,24 +1,31 @@
+import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import AppLayout from "./layouts/AppLayout.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
-import Accounts from "./pages/Accounts.jsx";
-import Budgets from "./pages/Budgets.jsx";
-import Dashboard from "./pages/Dashboard.jsx";
-import Landing from "./pages/Landing.jsx";
-import Login from "./pages/Login.jsx";
-import Notifications from "./pages/Notifications.jsx";
-import Profile from "./pages/Profile.jsx";
-import Register from "./pages/Register.jsx";
-import Reports from "./pages/Reports.jsx";
-import SavingsGoals from "./pages/SavingsGoals.jsx";
-import TransactionForm from "./pages/TransactionForm.jsx";
-import Transactions from "./pages/Transactions.jsx";
+const Accounts = lazy(() => import("./pages/Accounts.jsx"));
+const Budgets = lazy(() => import("./pages/Budgets.jsx"));
+const Dashboard = lazy(() => import("./pages/Dashboard.jsx"));
+const ForgotPassword = lazy(() => import("./pages/ForgotPassword.jsx"));
+const Landing = lazy(() => import("./pages/Landing.jsx"));
+const Login = lazy(() => import("./pages/Login.jsx"));
+const Notifications = lazy(() => import("./pages/Notifications.jsx"));
+const Profile = lazy(() => import("./pages/Profile.jsx"));
+const Register = lazy(() => import("./pages/Register.jsx"));
+const Reports = lazy(() => import("./pages/Reports.jsx"));
+const ResetPassword = lazy(() => import("./pages/ResetPassword.jsx"));
+const SavingsGoals = lazy(() => import("./pages/SavingsGoals.jsx"));
+const TransactionForm = lazy(() => import("./pages/TransactionForm.jsx"));
+const Transactions = lazy(() => import("./pages/Transactions.jsx"));
+
 
 export default function App() {
   return (
-    <Routes>
+    <Suspense fallback={<div className="screen-loader">Loading FinTrack...</div>}>
+      <Routes>
       <Route path="/" element={<Landing />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/login" element={<Login />} />
+      <Route path="/reset-password/:uid/:token" element={<ResetPassword />} />
       <Route path="/register" element={<Register />} />
       <Route
         element={
@@ -39,6 +46,7 @@ export default function App() {
         <Route path="/profile" element={<Profile />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+      </Routes>
+    </Suspense>
   );
 }

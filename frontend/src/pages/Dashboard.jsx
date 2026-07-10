@@ -36,6 +36,7 @@ export default function Dashboard() {
       <PageHeader title="Dashboard" subtitle="Your money at a glance" />
       <ErrorState message={error} />
 
+
       <section className="quick-actions-panel">
         <Link className="quick-action income" to="/transactions/new"><ArrowDownCircle size={22} /><span>Add income</span><small>Record money received</small></Link>
         <Link className="quick-action expense" to="/transactions/new"><ArrowUpCircle size={22} /><span>Add expense</span><small>Track spending</small></Link>

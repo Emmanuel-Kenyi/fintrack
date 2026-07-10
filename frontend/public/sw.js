@@ -1,4 +1,4 @@
-const CACHE_NAME = "fintrack-shell-v1";
+const CACHE_NAME = "fintrack-shell-v2";
 const SHELL_ASSETS = ["/", "/manifest.webmanifest", "/icons/icon.svg"];
 
 self.addEventListener("install", (event) => {

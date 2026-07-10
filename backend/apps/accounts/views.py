@@ -6,6 +6,7 @@ from rest_framework_simplejwt.views import TokenObtainPairView
 
 from .serializers import (
     ChangePasswordSerializer,
+    PasswordResetConfirmSerializer,
     EmailTokenObtainPairSerializer,
     PasswordResetRequestSerializer,
     RegisterSerializer,
@@ -60,12 +61,24 @@ class ProfileView(generics.UpdateAPIView):
     def get_object(self):
         return self.request.user
 
-
 class ChangePasswordView(generics.UpdateAPIView):
     serializer_class = ChangePasswordSerializer
 
     def get_object(self):
         return self.request.user
+
+
+class PasswordResetConfirmView(APIView):
+    permission_classes = [permissions.AllowAny]
+
+    def post(self, request):
+        serializer = PasswordResetConfirmSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(
+            {"detail": "Your password has been reset successfully."},
+            status=status.HTTP_200_OK,
+        )
 
 
 class PasswordResetRequestView(APIView):
@@ -74,6 +87,7 @@ class PasswordResetRequestView(APIView):
     def post(self, request):
         serializer = PasswordResetRequestSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
+        serializer.save()
         return Response(
             {"detail": "If the email exists, password reset instructions will be sent."},
             status=status.HTTP_200_OK,

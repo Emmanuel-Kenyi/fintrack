@@ -7,6 +7,8 @@ export const authApi = {
   me: () => api.get("/auth/me/"),
   updateProfile: (payload) => api.put("/auth/profile/", payload),
   changePassword: (payload) => api.put("/auth/change-password/", payload),
+  requestPasswordReset: (payload) => api.post("/auth/password-reset/", payload),
+  confirmPasswordReset: (payload) => api.post("/auth/password-reset/confirm/", payload),
 };
 
 export const accountsApi = {

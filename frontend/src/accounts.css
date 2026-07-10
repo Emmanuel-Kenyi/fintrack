@@ -1,0 +1,52 @@
+.accounts-page { display: grid; gap: 24px; }
+.accounts-workspace { align-items: start; display: grid; gap: 22px; grid-template-columns: minmax(280px,340px) minmax(0,1fr); }
+.accounts-sidebar { display: grid; gap: 18px; position: sticky; top: 92px; }
+.accounts-summary-panel { display: grid; gap: 12px; }
+.accounts-summary-heading { align-items: center; display: flex; gap: 11px; }
+.accounts-summary-heading > div { display: grid; gap: 2px; }
+.accounts-summary-heading small { color: var(--muted); font-size: .68rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+.accounts-summary-heading h2 { font-size: 1rem; margin: 0; }
+.account-type-icon { align-items: center; background: var(--gray-100); border-radius: 11px; color: var(--muted); display: flex; flex: 0 0 auto; height: 40px; justify-content: center; width: 40px; }
+.accounts-summary-panel > strong { color: var(--navy); font-size: clamp(1.7rem,3vw,2.15rem); font-variant-numeric: tabular-nums; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.accounts-summary-panel > p { color: var(--muted); font-size: .75rem; margin: -8px 0 0; }
+.accounts-summary-stats { display: grid; gap: 8px; grid-template-columns: 1fr 1fr; }
+.accounts-summary-stats > span { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px; display: grid; gap: 3px; padding: 10px; }
+.accounts-summary-stats small { color: var(--muted); font-size: .66rem; }
+.accounts-summary-stats strong { color: var(--navy); font-size: .9rem; }
+.account-create-form { display: grid; gap: 14px; }
+.account-create-form .form-title { align-items: center; display: flex; gap: 10px; }
+.account-create-form .form-title > svg { background: var(--gray-100); border-radius: 10px; color: var(--muted); height: 38px; padding: 9px; width: 38px; }
+.account-create-form .form-title h2 { font-size: 1rem; margin: 0; }
+.account-create-form .form-title p { color: var(--muted); font-size: .75rem; margin: 2px 0 0; }
+.account-create-form label { font-size: .78rem; gap: 6px; }
+.account-create-form input, .account-create-form select { min-height: 44px; }
+.account-create-form .primary-button { min-height: 46px; width: 100%; }
+.account-form-row { display: grid; gap: 10px; grid-template-columns: .8fr 1.2fr; }
+.account-groups { display: grid; gap: 28px; min-width: 0; }
+.account-type-group { display: grid; gap: 14px; }
+.account-group-heading { align-items: center; display: flex; gap: 11px; }
+.account-group-heading > div { display: grid; gap: 2px; }
+.account-group-heading h2 { color: var(--navy); font-size: 1.05rem; margin: 0; }
+.account-group-heading p { color: var(--muted); font-size: .76rem; margin: 0; }
+.account-card-grid { display: grid; gap: 14px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.account-card-organized { display: grid; gap: 16px; min-width: 0; padding: 18px; }
+.account-card-top { align-items: center; display: flex; justify-content: space-between; }
+.account-card-top > span:last-child { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 999px; color: var(--muted); font-size: .66rem; padding: 5px 8px; }
+.account-card-organized > div:nth-child(2) { display: grid; gap: 3px; }
+.account-card-organized small { color: var(--muted); font-size: .66rem; text-transform: uppercase; }
+.account-card-organized h3 { color: var(--navy); font-size: 1.05rem; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-card-organized > strong { color: var(--text); font-size: clamp(1.35rem,2.5vw,1.75rem); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.account-card-organized > p { color: var(--muted); font-size: .72rem; margin: -12px 0 0; }
+.accounts-empty { align-items: center; display: flex; flex-direction: column; justify-content: center; min-height: 280px; text-align: center; }
+.accounts-empty > svg { background: var(--gray-100); border-radius: 14px; color: var(--muted); height: 50px; padding: 12px; width: 50px; }
+.accounts-empty h2 { margin: 10px 0 0; }
+.accounts-empty p { color: var(--muted); max-width: 380px; }
+@media (max-width: 1050px) { .account-card-grid { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .accounts-page { gap: 18px; }
+  .accounts-workspace { grid-template-columns: 1fr; }
+  .accounts-sidebar { position: static; }
+  .account-groups { gap: 24px; }
+  .account-card-grid { grid-template-columns: 1fr; }
+  .account-card-organized { padding: 16px; }
+}

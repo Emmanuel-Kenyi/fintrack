@@ -5,7 +5,10 @@ import App from "./App.jsx";
 import { AuthProvider } from "./context/AuthContext.jsx";
 import { ToastProvider } from "./context/ToastContext.jsx";
 import "./styles.css";
+import "./auth.css";
 
+import "./budgets.css";
+import "./accounts.css";
 const standaloneQuery = window.matchMedia("(display-mode: standalone)");
 
 function syncDisplayMode() {
@@ -17,9 +20,15 @@ syncDisplayMode();
 standaloneQuery.addEventListener?.("change", syncDisplayMode);
 
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/sw.js").catch(() => {});
-  });
+  if (import.meta.env.PROD) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js").then((registration) => registration.update()).catch(() => {});
+    });
+  } else {
+    navigator.serviceWorker.getRegistrations().then((registrations) => {
+      registrations.forEach((registration) => registration.unregister());
+    });
+  }
 }
 
 ReactDOM.createRoot(document.getElementById("root")).render(
